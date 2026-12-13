@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script src="../assets/js/domain-redirect.js"></script>
+        <meta charset="UTF-8">
+        <title>PRIVACY POLICY / A.C.A.S</title>
+        <meta name="description" content="Read the A.C.A.S privacy policy">
+        <meta property="og:title" content="Privacy / A.C.A.S">
+        <meta property="og:description" content="Read the A.C.A.S privacy policy">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://acaschess.com/privacy/">
+        <meta property="og:site_name" content="A.C.A.S">
+        <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="1903">
+        <meta property="og:image:height" content="907">
+        <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Privacy / A.C.A.S">
+        <meta name="twitter:description" content="Read the A.C.A.S privacy policy">
+        <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
+        <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+        <meta name="robots" content="max-image-preview:large">
+        <link rel="canonical" href="https://acaschess.com/privacy/">
+        <meta name="keywords" content="acas privacy policy, chess assistant privacy, data processing, cookie policy, consent management">
+        <link rel="stylesheet" type="text/css" href="privacy.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div id="wrapper">
+            <div class="big-title">A.C.A.S PRIVACY POLICY</div>
+        
+            <div class="small-paragraph center-text greyed">Effective Date: 13/11/2026 (dd/mm/yyyy)</div>
+            <div class="title">1. About A.C.A.S</div>
+            <div class="paragraph slim">
+                A.C.A.S is an open-source passion project maintained by one developer. More time and money go into it than anyone gets out of it. You can find a contact link in the footer of the home page.
+            </div>
+            <div class="paragraph slim">
+                The home page and some documentation pages have ads and analytics, but the app has no ads and does not load Google services.
+            </div>
+        
+            <div class="title">2. Your App Data</div>
+            <div class="paragraph slim">
+                Your app settings, usage statistics and analysis stay on your device unless you choose to send analysis to a Discord webhook. The developers do not receive or store your app data. You can clear your settings in your browser or userscript manager.
+            </div>
+
+            <div class="paragraph slim">
+                Pena AI runs fully in your browser. If you leave its memory on, the things it remembers about you, like your name or favorite openings, are saved only on your device. They are never sent to the developers, shared or sold. You can turn memory off or delete what Pena remembers from the Pena AI window at any time.
+            </div>
+            <div class="paragraph slim">
+                If enabled, a Discord webhook sends your chosen analysis details, including a board image if selected, to your own webhook. The calculation server runs on your device and does not send data to the developers.
+            </div>
+            <div class="paragraph slim">
+                GitHub Pages hosts this website and may receive technical information such as your IP address. The developers, maintainers and author do not receive that information from GitHub.
+            </div>
+
+            <div class="title">3. Ads and Analytics</div>
+            <div class="paragraph slim">
+                The website uses Google AdSense, Google Tag Manager and Google Analytics. Google collects information to provide ads and analytics, and the project may receive reports from Google, such as the total number of page views.
+            </div>
+            <div class="paragraph slim">
+                Google and other ad providers may use cookies to serve ads based on your visits to this and other websites. Google and its partners may use advertising cookies to personalize ads. Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.
+            </div>
+            <div class="paragraph slim">
+                If you decline, the site requests non-personalized ads. Ads may still appear, and Google Analytics may still receive cookieless measurements. Accepting also allows analytics storage. Google may set or read cookies depending on your settings. Klaro stores your choice in the <code>klaro</code> cookie for up to 360 days.
+            </div>
+            <div class="paragraph slim">
+                You can change or withdraw your choice in <a href="#privacy-settings" id="privacy-settings">Privacy settings</a>. You can also opt out of personalized ads in <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or manage some other providers' settings at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">YourAdChoices</a>.
+            </div>
+
+            <div class="title">4. Your Rights</div>
+            <div class="paragraph slim">
+                The app footer has a Forget me button that clears browser data for this site, including BookSmith books and saved data from other tools. It leaves userscript manager settings alone. Your browser may keep protected cookies or cached files, so use its site settings if you want to clear those too.
+            </div>
+            <div class="paragraph slim">
+                Depending on where you live, you may have rights to access, correct or delete your data, restrict or object to processing, request a copy, and withdraw consent. Google, GitHub and Discord handle data under their own privacy policies and may process it outside the European Economic Area.
+            </div>
+
+            <div class="title">5. Updates</div>
+            <div class="paragraph slim">
+                This policy may change as A.C.A.S changes. The date above shows when it was last updated.
+            </div>
+        </div>
+        <script type="text/javascript" src="../assets/js/tag-manager.js"></script>
+        <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
+        <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
+        <script>
+            document.getElementById('privacy-settings').addEventListener('click', function(event) {
+                event.preventDefault();
+                if(!window.klaro || typeof window.klaro.show !== 'function') {
+                    console.error('Privacy settings could not be loaded.');
+                    alert('Privacy settings could not be loaded. Please reload the page and try again.');
+                    return;
+                }
+                window.klaro.show(window.klaroConfig, true);
+            });
+        </script>
+    </body>
+</html>

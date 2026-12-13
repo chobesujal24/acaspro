@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../assets/js/domain-redirect.js"></script>
+    <title>Development / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Development notes for A.C.A.S">
+    <meta name="keywords" content="chess dev docs, chess userscript, setup guide, acas architecture, contribute code">
+    <meta property="og:title" content="Development / A.C.A.S">
+    <meta property="og:description" content="Development notes for A.C.A.S">
+    <meta property="og:url" content="https://acaschess.com/development/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Development / A.C.A.S">
+    <meta name="twitter:description" content="Development notes for A.C.A.S">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" href="../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/development/">
+    <meta property="og:type" content="website">
+    <script type="text/javascript"src="../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script async="" type="text/javascript" src="../index.js"></script>
+    <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../development/" aria-current="page"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/wN.svg">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../assets/images/pieces/staunty/wQ.svg">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../assets/images/pieces/staunty/bR.svg">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <article class="markdown-section" id="main">
+                    <section>
+                        <h1 id="development" class="page-heading"><span>Development</span><span class="page-heading-icon" aria-hidden="true">&#x1F331;</span></h1>
+                        <p>You can show hidden features by adding <code>?hidden=true</code>. For only developers, no updates guaranteed.</p>
+                    </section>
+                    <section>
+                        <h2 id="acas-gui">A.C.A.S GUI</h2>
+                        <h3 id="hosting-on-localhost">Hosting on localhost</h3>
+                        <ol>
+                            <li>Install the A.C.A.S userscript.</li>
+                            <li>Select a webserver of your choosing, e.g. <a href="https://www.uwamp.com/en/" target="_blank" rel="noopener">UwAmp</a>.</li>
+                            <li>Create a folder named <code>A.C.A.S</code> to the root folder of your webserver. (e.g. <code>www/A.C.A.S</code>)</li>
+                            <li>Clone the repository and put the files inside the folder you just created.</li>
+                            <li>You should now see A.C.A.S running on <code>http://localhost/A.C.A.S/</code>.</li>
+                            <li>Make sure the A.C.A.S userscript is on and you should be good to go!</li>
+                        </ol>
+                        <p class="tip">Make sure there are no additional folders which would make the URL like <code>http://localhost/A.C.A.S/A.C.A.S/</code>.</p>
+                        <p>You can use <a href="https://desktop.github.com/" target="_blank" rel="noopener">GitHub Desktop</a> to make Git actions such as cloning easy.</p>
+                        <h3 id="production-domain">Production domain</h3>
+                        <p>The production site is <a href="https://acaschess.com/">https://acaschess.com/</a>, with the app at <a href="https://acaschess.com/app/">/app/</a>. Deploy the repository at the domain root, without the old project-folder prefix. Localhost keeps its <code>/A.C.A.S/</code> folder.</p>
+                        <ol>
+                            <li>Configure <code>acaschess.com</code> as the custom domain with your hosting provider and finish its DNS and HTTPS setup. The root <code>CNAME</code> file supports GitHub Pages. Using Cloudflare for DNS does not require moving the site to Cloudflare Pages.</li>
+                            <li>Redirect <code>www.acaschess.com</code> to the HTTPS apex domain. When keeping an old-domain redirect, remove its <code>/A.C.A.S</code> prefix and preserve the remaining path and query string.</li>
+                            <li>Publish userscript version <code>2.6.0</code> or newer so installed scripts match the new domain. The updated script replaces saved legacy backend URLs while preserving localhost selections.</li>
+                            <li>Rebuild and publish the Calculation Server too. Older binaries do not allow the new website origin.</li>
+                        </ol>
+                        <p>Browser storage belongs to its origin. Cached models and site-only preferences do not automatically move to the new domain. Userscript settings remain with the installed userscript, so update it rather than uninstalling it.</p>
+                        <h3 id="legacy-domain-redirect">Keeping old links working</h3>
+                        <p>Keep the old GitHub Pages site published with <code>assets/js/domain-redirect.js</code> and the updated pages, including <code>404.html</code>. The script only redirects the old host's <code>/A.C.A.S</code> URLs. It removes that prefix and keeps the remaining path, query string and anchor. It does nothing on the new domain or localhost.</p>
+                        <p>For another page, add <code>&lt;script src="../assets/js/domain-redirect.js"&gt;&lt;/script&gt;</code> near the start of its head, before other scripts. Adjust the relative path for the page's folder depth. The 404 page loads the script from the old project root so missing deep URLs work too. The downloaded game collector keeps an inline copy to preserve its offline behavior and content security policy.</p>
+                        <p>For search engines, a permanent HTTP 301 or 308 redirect is preferable when your old hosting supports it. JavaScript is a fallback, not a guarantee of unchanged rankings. Keep the new canonical URLs and <code>sitemap.xml</code>, and submit the new sitemap in Google Search Console. See <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">Google's redirect guidance</a>.</p>
+                    </section>
+                    <section>
+                        <h2 id="seasonal-effects">Seasonal effects</h2>
+                        <p>The home page has a little snowfall from December through February. To preview it any time, open the <a href="../?snow">home page with <code>?snow</code></a>. It stays off when your device asks for reduced motion. If the effect encounters an error, it disables itself and logs a console warning without interrupting the page.</p>
+                    </section>
+                    <section>
+                        <h2 id="acas-userscript">A.C.A.S Userscript</h2>
+                        <p>Developing the userscript is easy, simply develop it as you'd any other userscripts.</p>
+                        <p class="tip">Browsers might cache userscripts after you've refreshed the site enough times. If you notice your userscript being cached, disable the userscript, refresh the page, then enable the userscript and refresh the page again.</p>
+                        <h2 id="pull-requests">Pull Requests</h2>
+                        <p>We will gladly accept pull requests such as bug fixes, little tweaks and new features.</p>
+                        <p>Please reach out beforehand, you could make an issue about it on GitHub.</p>
+                    </section>
+                </article>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="queen" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../">Home</a>
+                        <a href="../install/">Installation</a>
+                        <a href="../usage/">Usage Guide</a>
+                        <a href="../troubleshoot/">Help</a>
+                        <a href="../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../tools/">All tools</a>
+                        <a href="../tools/eloeye/">EloEye</a>
+                        <a href="../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../tools/booksmith/">BookSmith</a>
+                        <a href="../tools/game-exporter/">Export Matches</a>
+                        <a href="../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../contributing/">Contributing</a>
+                        <a href="../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../privacy/">Privacy Policy</a>
+                        <a href="../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../assets/js/site-additional-content.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</body>
+</html>

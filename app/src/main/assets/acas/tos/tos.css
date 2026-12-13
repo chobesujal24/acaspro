@@ -1,0 +1,19 @@
+@import url("../privacy/privacy.css");
+
+b {
+    border-bottom: 1px solid grey;
+}
+.warning {
+    border: 2px solid #c30000;
+    padding: 5px 20px;
+    border-radius: 5px;
+    background: #fffbfb;
+}
+#wrapper .warning a {
+    color: #a00000;
+    font-weight: 500;
+}
+#wrapper .warning a:hover,
+#wrapper .warning a:focus-visible {
+    color: #670000;
+}
