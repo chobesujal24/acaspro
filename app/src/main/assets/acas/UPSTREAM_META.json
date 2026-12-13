@@ -1,0 +1,12 @@
+{
+  "commit": "a645854815f07e8fe7f31243916b3415f7bf48fa",
+  "fileCount": 1345,
+  "largeAssetCount": 40,
+  "largeAssetThresholdBytes": 3000000,
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/Psyyke/A.C.A.S",
+  "securityIgnoredCount": 2,
+  "tarball": "https://codeload.github.com/Psyyke/A.C.A.S/tar.gz/a645854815f07e8fe7f31243916b3415f7bf48fa",
+  "tarballSha256": "ba24f9d4ca9b661b0b3fe588a4d079101177851d4929ce896d2b9eced93203c9",
+  "totalBytes": 930815687
+}

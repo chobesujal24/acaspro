@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.cxx/
+captures/
+node_modules/
+npm-debug.log*
+.cache/

@@ -1,0 +1,15 @@
+{
+  "name": "acas-pure",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Native Android port of A.C.A.S with built-in Chess.com and Lichess support",
+  "scripts": {
+    "test": "node --test js-bridge-tests/*.test.mjs",
+    "verify:assets": "node scripts/verify_assets.mjs",
+    "verify:assets:full": "node scripts/verify_assets.mjs --full"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
