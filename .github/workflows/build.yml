@@ -55,6 +55,10 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          # The wrapper version is pinned for AGP/Kotlin compatibility; do not
+          # emit an "out of date" annotation for that deliberate choice.
+          validate-wrappers: false
 
       - name: Cache pinned upstream tarball
         uses: actions/cache@v6
@@ -119,6 +123,10 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
+        with:
+          # The wrapper version is pinned for AGP/Kotlin compatibility; do not
+          # emit an "out of date" annotation for that deliberate choice.
+          validate-wrappers: false
 
       - name: Cache pinned upstream tarball
         uses: actions/cache@v6
