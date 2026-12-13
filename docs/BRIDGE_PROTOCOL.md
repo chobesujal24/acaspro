@@ -63,3 +63,20 @@ write. No `setInterval` delay is added by the native port.
 
 Both the Kotlin unit tests (`GmCommLinkRelayTest`) and the Node integration
 tests (`js-bridge-tests/`) assert this exact script shape.
+
+## Backend-tab compatibility shim
+
+`acas.user.js` assumes the GUI lives at `acaschess.com` (or `localhost` without
+a port) and calls `GM_openInTab(getCurrentBackendURL())` when it cannot ping the
+backend. `site_shim.js` receives `__ACAS_PURE_BACKEND_URL__` (the loopback URL
+of WebView A) from `AcasScriptProvider.buildSiteScript()` and:
+
+* keeps the `currentBackendURL` GM key pointing at the in-app GUI;
+* rewrites upstream `acaschess.com` / `localhost` backend URLs passed to
+  `GM_openInTab`;
+* `AcasRuntime` turns that call into a `controlPanelRequest`, and Compose
+  reveals the already-mounted WebView A instead of launching a browser.
+
+`gui_shim.js` also sets `window.coi.shouldRegister = () => false` before the
+upstream `coi-serviceworker.js` runs: the loopback server already provides the
+exact COOP/COEP headers, so no service worker reload is needed.

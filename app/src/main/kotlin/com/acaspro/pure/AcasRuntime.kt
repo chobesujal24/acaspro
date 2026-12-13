@@ -15,6 +15,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.acaspro.pure.bridge.AcasGmStorageBridge
@@ -50,14 +51,17 @@ class AcasRuntime(private val activity: ComponentActivity) {
     private val reader = AndroidAssetReader(activity.assets)
     private val relay = GmCommLinkRelay(SharedPreferencesGmPersistence(activity))
     val server: AcasAssetServer = AcasAssetServer(AndroidAssetSource(activity.assets)).start()
+    private val guiUrl: String = server.urlFor("app/index.html")
     private val guiScript: String = AcasScriptProvider.buildGuiScript(reader)
-    private val siteScript: String = AcasScriptProvider.buildSiteScript(reader)
+    private val siteScript: String = AcasScriptProvider.buildSiteScript(reader, guiUrl)
     private val documentStartSupported: Boolean =
         WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
 
     val guiWebView: WebView
     val siteWebView: WebView
     val popups = mutableStateListOf<AcasPopup>()
+    /** Incremented when upstream asks to open its backend tab. */
+    val controlPanelRequest = mutableStateOf(0)
 
     @Volatile
     var arrowsVisible: Boolean = true
@@ -82,7 +86,7 @@ class AcasRuntime(private val activity: ComponentActivity) {
     }
 
     fun start() {
-        guiWebView.loadUrl(server.urlFor("app/index.html"))
+        guiWebView.loadUrl(guiUrl)
         loadSite(SiteScope.PlaySite.CHESS_COM)
     }
 
@@ -168,8 +172,14 @@ class AcasRuntime(private val activity: ComponentActivity) {
         val webView = WebView(activity)
         configure(webView)
         val bridge = AcasGmStorageBridge(relay, id, activity) { url ->
-            // The GUI is always mounted; opening an external tab is never needed.
-            Log.d(TAG, "GM_openInTab($url) handled in-app")
+            if(url == guiUrl || url.startsWith("${server.origin}/")) {
+                // Upstream "Open GUI" / backend-ready fallback: reveal WebView A.
+                mainHandler.post { controlPanelRequest.value++ }
+            } else {
+                // No external browser and no arbitrary hosts: the native port
+                // deliberately ignores any other GM_openInTab destination.
+                Log.d(TAG, "Ignoring external GM_openInTab($url)")
+            }
         }
         webView.addJavascriptInterface(bridge, "AcasNative")
 

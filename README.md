@@ -66,7 +66,9 @@ are needed.
   real upstream `acas.user.js` and its `userscript-components/*` dependencies
   are injected at document-start via `WebViewCompat.addDocumentStartJavaScript`
   (with an `onPageStarted` fallback). Cookies persist through `CookieManager`;
-  OAuth / sign-in `window.open` popups are hosted in an in-app dialog.
+  OAuth / sign-in `window.open` popups are hosted in an in-app dialog. The site
+  shim keeps upstream "open backend tab" calls inside the app: they simply
+  reveal the always-mounted Control Panel, never an external browser.
 * **Lifecycle** — both WebViews live in one Compose `Box`; switching views only
   toggles `View.VISIBLE` / `View.GONE`, so loaded engines are never destroyed.
   `android:configChanges` prevents Activity recreation on rotation.
@@ -118,6 +120,7 @@ and every `v*` tag:
 | `SiteScopeTest` / `AcasScriptProviderTest` | Injection restricted to Chess.com + Lichess, lookalike domains rejected, upstream userscript component ordering |
 | `js-bridge-tests/gm_storage.test.mjs` | Two simulated WebViews exchange GM values with zero polling |
 | `js-bridge-tests/commlink_e2e.test.mjs` | Real upstream `CommLink.js` sends a packet and awaits a reply across the native polyfill |
+| `js-bridge-tests/site_shim.test.mjs` | Overlay tagging / Hide-Show Arrows and in-app backend-tab redirection |
 | `scripts/verify_assets.mjs` | Upstream checksums, generated ignore list, static asset references, JS syntax |
 
 ## License

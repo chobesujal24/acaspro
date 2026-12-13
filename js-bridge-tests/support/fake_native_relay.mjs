@@ -10,6 +10,7 @@ export class FakeNativeRelay {
         this.listeners = new Map();
         this.dispatchers = new Map();
         this.dispatched = [];
+        this.openedTabs = [];
     }
 
     registerWebView(webViewId, dispatcher) {
@@ -28,7 +29,7 @@ export class FakeNativeRelay {
                 this.removeValueChangeListener(webViewId, listenerId),
             resetListeners: () => this.clearListeners(webViewId),
             unsafeWindow: () => 'window',
-            openInTab: () => {},
+            openInTab: (url) => { this.openedTabs.push(url); },
             setClipboard: () => {},
             notify: () => {}
         };

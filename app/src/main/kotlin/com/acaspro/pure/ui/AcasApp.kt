@@ -23,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,9 +47,18 @@ fun AcasApp(runtime: AcasRuntime) {
     var site by remember { mutableStateOf(SiteScope.PlaySite.CHESS_COM) }
     var arrowsVisible by remember { mutableStateOf(true) }
     val activity = LocalContext.current as? Activity
+    val controlPanelRequest by runtime.controlPanelRequest
+
+    LaunchedEffect(controlPanelRequest) {
+        if(controlPanelRequest > 0) view = AcasView.CONTROL_PANEL
+    }
 
     BackHandler {
-        if(!runtime.goBackInSite()) activity?.finish()
+        if(view == AcasView.CONTROL_PANEL) {
+            view = AcasView.PLAY
+        } else if(!runtime.goBackInSite()) {
+            activity?.finish()
+        }
     }
 
     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {

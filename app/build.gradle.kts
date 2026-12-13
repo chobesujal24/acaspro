@@ -98,7 +98,9 @@ tasks.register("verifyAcasAssets") {
         "app/src/main/assets/acas/acas.user.js",
         "app/src/main/assets/acas/userscript-components/CommLink.js",
         "app/src/main/assets/acas/userscript-components/UniversalBoardDrawer.js",
-        "app/src/main/assets/native/gm_polyfill.js"
+        "app/src/main/assets/native/gm_polyfill.js",
+        "app/src/main/assets/native/gui_shim.js",
+        "app/src/main/assets/native/site_shim.js"
     )
     doLast {
         required.forEach { path ->

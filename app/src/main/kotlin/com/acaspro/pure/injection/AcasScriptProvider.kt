@@ -1,5 +1,7 @@
 package com.acaspro.pure.injection
 
+import com.acaspro.pure.bridge.GmCommLinkRelay
+
 /** Reads a UTF-8 text asset from app/src/main/assets/. */
 interface AcasAssetReader {
     fun readText(path: String): String
@@ -38,10 +40,17 @@ object AcasScriptProvider {
         listOf(reader.require(POLYFILL), reader.require(GUI_SHIM))
     )
 
-    fun buildSiteScript(reader: AcasAssetReader): String {
+    /**
+     * [backendUrl] is the loopback URL of the always-mounted GUI WebView. The
+     * site shim uses it to keep the upstream "open backend tab" flow in-app.
+     */
+    fun buildSiteScript(reader: AcasAssetReader, backendUrl: String? = null): String {
         val parts = mutableListOf<String>()
         parts += SiteScope.documentStartGuardJs()
         parts += reader.require(POLYFILL)
+        if(!backendUrl.isNullOrBlank()) {
+            parts += "globalThis.__ACAS_PURE_BACKEND_URL__ = ${GmCommLinkRelay.jsonQuote(backendUrl)};"
+        }
         SITE_COMPONENTS.forEach { parts += reader.require(it) }
         parts += COMPONENT_EXPORTS
         parts += reader.require(SITE_SHIM)

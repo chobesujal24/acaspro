@@ -61,6 +61,18 @@ class AcasScriptProviderTest {
     }
 
     @Test
+    fun `site script injects the loopback GUI URL as a safe JS string literal`() {
+        val url = "http://127.0.0.1:41234/acas/app/index.html"
+        val script = AcasScriptProvider.buildSiteScript(reader(), url)
+        assertTrue(script.contains("globalThis.__ACAS_PURE_BACKEND_URL__ = \"$url\";"))
+        assertTrue(script.indexOf("globalThis.__ACAS_PURE_BACKEND_URL__") >
+            script.indexOf("/* native/gm_polyfill.js */"))
+        assertTrue(script.indexOf("globalThis.__ACAS_PURE_BACKEND_URL__") <
+            script.indexOf("/* acas/userscript-components/LegacyGM.js */"))
+        assertFalse(AcasScriptProvider.buildSiteScript(reader()).contains("__ACAS_PURE_BACKEND_URL__"))
+    }
+
+    @Test
     fun `required asset paths include the real upstream userscript components`() {
         val paths = AcasScriptProvider.requiredAssetPaths()
         assertTrue(paths.contains("acas/acas.user.js"))
